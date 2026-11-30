@@ -15,11 +15,12 @@ arm64 — no emulator involved, the game runs as native code on the phone.
 ## Status
 
 In active development. The game boots and plays end to end on real hardware, and
-public builds are available from the
-[releases repo](https://github.com/UnknuwProjects/THPS4-Android-Releases).
-The Android app and the project tools are already here; the native code —
-the recompiled game and the glue around it — follows with the **1.0.4**
-release.
+public builds are available from this repo's
+[releases page](https://github.com/UnknuwProjects/THPS4-Port-Android/releases).
+The full source is here as of **1.1.0**: the Android app, the project tools,
+the native host and the game glue. The recompiled game code itself is
+generated at build time from your own copy of the game, so it is not part
+of this repo.
 
 ## How it works
 

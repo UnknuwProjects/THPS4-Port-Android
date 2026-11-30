@@ -26,7 +26,7 @@ import java.util.Locale;
 // the storage access the game in /storage/emulated/0/THPS4 needs - all files access on
 // Android 11+ (asked again each time the app comes back without it, like the sister
 // ports do), the legacy read/write permissions on Android 10 - and it feeds the
-// overlay its readings: they are measured here, through Android's
+// overlay its readings: the readings are measured here, through Android's
 // official APIs, and pushed into native, because the APIs answer on phones
 // whose kernels keep the raw sysfs nodes from apps.
 public class MainActivity extends SDLActivity {
@@ -52,8 +52,8 @@ public class MainActivity extends SDLActivity {
                 : ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));
     }
 
-    // Whatever fixed landscape SDL asks for becomes the sensor's landscape
-    // while the setting is on, so the game flips with the phone
+    // The arrangement: whatever fixed landscape SDL asks for becomes the
+    // sensor's landscape while the setting is on, so the game flips with the phone
     // instead of sitting locked to one side.
     @Override
     public void setRequestedOrientation(int orientation) {

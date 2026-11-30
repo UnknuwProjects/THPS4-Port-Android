@@ -16,11 +16,12 @@ arm64: sin emulador, el juego corre como código nativo en el teléfono.
 ## Estado
 
 En desarrollo activo. El juego arranca y se puede jugar de principio a fin en
-hardware real, y hay builds públicas en el
-[repositorio de versiones](https://github.com/UnknuwProjects/THPS4-Android-Releases).
-La app de Android y las herramientas del proyecto ya están aquí; el código
-nativo — el juego recompilado y la capa que lo une — llegará con la versión
-**1.0.4**.
+hardware real, y hay builds públicas en la
+[página de versiones](https://github.com/UnknuwProjects/THPS4-Port-Android/releases)
+de este repositorio. El código fuente completo está aquí desde la **1.1.0**:
+la app de Android, las herramientas del proyecto, el host nativo y la capa
+que une el juego. El código recompilado del juego se genera al compilar, a
+partir de tu propia copia del juego, así que no forma parte de este repo.
 
 ## Cómo funciona
 

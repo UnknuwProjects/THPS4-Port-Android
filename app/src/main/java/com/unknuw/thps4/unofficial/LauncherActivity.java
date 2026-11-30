@@ -842,15 +842,15 @@ public class LauncherActivity extends Activity {
     // --------------------------------------------------------------- updates
 
     // The update check lives here, on the About tab: it asks the project's
-    // public release repository for the newest release and compares its
-    // tag with this build's version. Development stays in a private
-    // repository; the public one (THPS4-Android-Releases) carries only
-    // the README and the stable releases, so the check and the download
+    // public repository for the newest release and compares its tag
+    // with this build's version. Development stays in a private
+    // repository; the public one (THPS4-Port-Android) carries the
+    // project and its stable releases, so the check and the download
     // work without any sign-in.
     private static final String kReleasesApi =
-            "https://api.github.com/repos/UnknuwProjects/THPS4-Android-Releases/releases/latest";
+            "https://api.github.com/repos/UnknuwProjects/THPS4-Port-Android/releases/latest";
     private static final String kReleasesPage =
-            "https://github.com/UnknuwProjects/THPS4-Android-Releases/releases";
+            "https://github.com/UnknuwProjects/THPS4-Port-Android/releases";
     private static final int UPD_NONE = 0, UPD_LATEST = 1, UPD_AVAILABLE = 2,
             UPD_NO_RELEASE = 3, UPD_NO_CONNECTION = 4;
 
@@ -1137,7 +1137,7 @@ public class LauncherActivity extends Activity {
         try {
             Uri uri = new Uri.Builder()
                     .scheme("content")
-                    .authority("com.unknuw.thps4.unofficial.updates")
+                    .authority(getPackageName() + ".updates")
                     .appendPath(apk.getName())
                     .build();
             Intent it = new Intent(Intent.ACTION_VIEW);

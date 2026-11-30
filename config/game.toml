@@ -1,0 +1,718 @@
+# Recompiler input for default.xbe (Tony Hawk's Pro Skater 4, original Xbox, USA, title 41560017),
+# written by xbe_symbols against the XDK 4928 support in this project's SDK fork (sdk/xdk/4928).
+# Status: 143 of 248 functions identified and round-trip verified (scan -> sign -> rescan identical);
+# the rest are 0 where the image has none or is not yet identified. Hand-resolved symbols will be
+# documented at the top of [symbols] as they are proven.
+
+[xbe]
+path = "assets/default.xbe"
+title = 0x41560017
+entry = 0x103F0F
+xdk = 4928
+out = "generated/game"
+partitions = 128
+code_sections = [".text", "D3D", "D3DX", "XGRPH", "WMADEC", "DSOUND", "BINK", "BINK32", "BINK32A", "BINK16", "BINK4444", "BINK5551", "BINKYUY2", "BINK16MX", "BINK16X2", "BINK16M", "BINK32MX", "BINK32X2", "BINK32M", "XNET", "XONLINE", "XPP"]
+# bytes inside the code sections that are data, never code: two WMA decoder float tables
+# (verified 100% plausible floats across the whole range), so the analysis leaves them alone
+data_ranges = [[0x138344, 0x1383A2], [0x1384F8, 0x138CBF]]
+library = "thps4.dll"  # <exe>.dll, which the executable delay loads
+
+# extra entry points
+[functions]
+# Entry points the analysis cannot reach on its own, seeded by hand: each address below is
+# referenced by a data pointer in the image (noted per line), decodes cleanly on its own and
+# adds no overlapping decode next to the others. Found with a full pointer scan of the image
+# against the uncovered ranges; candidates that decoded into existing code or data were dropped.
+0x121C34 = "fn_121C34"  # pointer at 0x1165c8
+0x131FE8 = "fn_131FE8"  # pointer at 0x5e0ac
+0x132080 = "fn_132080"  # pointer at 0x129458
+0x1320D0 = "fn_1320D0"  # pointer at 0x128c74
+0x1320F0 = "fn_1320F0"  # pointer at 0x12947c
+0x1322E7 = "fn_1322E7"  # pointer at 0x2f730
+0x132444 = "fn_132444"  # pointer at 0x685f8
+0x132DB0 = "fn_132DB0"  # pointer at 0x12ab08
+0x133B40 = "fn_133B40"  # pointer at 0x2f8254
+0x134C30 = "fn_134C30"  # pointer at 0xa574c
+0x136086 = "fn_136086"  # pointer at 0xce4ec
+0x13688F = "fn_13688F"  # pointer at 0xa479c
+0x13722A = "fn_13722A"  # pointer at 0x1a6b94
+0x139000 = "fn_139000"  # pointer at -0x1
+0x139264 = "fn_139264"  # pointer at 0x1a486c
+0x1393E8 = "fn_1393E8"  # pointer at 0x6c6b8
+0x13A090 = "fn_13A090"  # pointer at 0xce80c
+0x13ABC4 = "fn_13ABC4"  # pointer at 0x13accc
+0x13ABF8 = "fn_13ABF8"  # pointer at 0x13acd0
+0x13AC2C = "fn_13AC2C"  # pointer at 0x13acd8
+0x13AC32 = "fn_13AC32"  # pointer at 0x96808
+0x13AC60 = "fn_13AC60"  # pointer at 0x13ace8
+0x13AC94 = "fn_13AC94"  # pointer at 0x13ad08
+0x13ACC8 = "fn_13ACC8"  # pointer at 0x107988
+0x13B08F = "fn_13B08F"  # pointer at 0xa4870
+0x13B480 = "fn_13B480"  # pointer at 0xce83c
+0x13FCB1 = "fn_13FCB1"  # pointer at 0x179928
+0x140000 = "fn_140000"  # pointer at 0x307d80
+0x14008E = "fn_14008E"  # pointer at 0x2f740
+0x149224 = "fn_149224"  # pointer at 0x1403c4
+0x149988 = "fn_149988"  # pointer at 0x1499a8
+0x149A40 = "fn_149A40"  # pointer at 0x147110
+0x149AFC = "fn_149AFC"  # pointer at 0x140358
+0x149CBE = "fn_149CBE"  # pointer at 0x2d3fc
+0x158510 = "fn_158510"  # pointer at 0x307090
+0x159A50 = "fn_159A50"  # pointer at 0x307150
+0x170C68 = "fn_170C68"  # pointer at 0x162a34
+0x170C84 = "fn_170C84"  # pointer at 0x89a54
+0x170CC8 = "fn_170CC8"  # pointer at 0x162a1c
+0x170E00 = "fn_170E00"  # pointer at 0x16e0e4
+0x186E60 = "fn_186E60"  # pointer at -0x1
+0x186F98 = "fn_186F98"  # pointer at 0x18840c
+0x187038 = "fn_187038"  # pointer at 0x186f54
+0x18E820 = "fn_18E820"  # pointer at 0x189c98
+
+# functions the host replaces or calls by name, 0 where the image has none
+[symbols]
+_CIacos                                              = 0x10D4A4
+_CIasin                                              = 0x10D3D8
+accept                                               = 0
+bind                                                 = 0x160581
+BinkDoFrame                                          = 0x14B150
+BinkGetSummary                                       = 0
+BinkNextFrame                                        = 0x14CC90
+BinkWait                                             = 0x14B7B0
+CDevice_KickOff                                      = 0x119940
+CDirectSoundStream_AddRef                            = 0x1409BA
+CDirectSoundStream_Discontinuity                     = 0x140AB6
+CDirectSoundStream_Flush                             = 0x140B03
+CDirectSoundStream_FlushEx                           = 0x140C69
+CDirectSoundStream_GetInfo                           = 0x140A4F
+CDirectSoundStream_GetStatus                         = 0x140B50
+CDirectSoundStream_Pause                             = 0x140C18
+CDirectSoundStream_Process                           = 0x140BA1
+CDirectSoundStream_Release                           = 0x140A01
+CDirectSoundStream_SetFilter                         = 0
+CDirectSoundStream_SetFormat                         = 0
+CDirectSoundStream_SetFrequency                      = 0
+CDirectSoundStream_SetHeadroom                       = 0
+CDirectSoundStream_SetI3DL2Source                    = 0
+CDirectSoundStream_SetMaxDistance                    = 0
+CDirectSoundStream_SetMinDistance                    = 0
+CDirectSoundStream_SetMixBins                        = 0x140E89
+CDirectSoundStream_SetMixBinVolumes                  = 0
+CDirectSoundStream_SetPosition                       = 0
+CDirectSoundStream_SetVelocity                       = 0
+CDirectSoundStream_SetVolume                         = 0x140E37
+closesocket                                          = 0x1615F8
+connect                                              = 0x160605
+crt_acos                                             = 0x10D4C1
+crt_asin                                             = 0x10D3F5
+crt_atan                                             = 0
+crt_cos                                              = 0
+crt_log                                              = 0
+crt_log10                                            = 0
+crt_pow                                              = 0
+crt_sin                                              = 0
+crt_sqrt                                             = 0
+crt_tan                                              = 0
+D3D_BlockOnNonSurfaceResource                        = 0x119E90
+D3D_BlockOnResource                                  = 0x119E10
+D3D_BlockOnTime                                      = 0x119AE0
+D3D_InitDefaultState                                 = 0x11E1E0
+D3D_InternalAddRef                                   = 0x116110
+D3D_InternalRelease                                  = 0x1162A0
+D3D_KickOffAndWaitForIdle                            = 0x119DF0
+D3D_MakeRequestedSpace                               = 0x119C20
+D3D_SetFence                                         = 0x119A30
+D3DDevice_Begin                                      = 0x1144C0
+D3DDevice_BeginPush                                  = 0
+D3DDevice_BlockOnFence                               = 0
+D3DDevice_BlockUntilVerticalBlank                    = 0x1183F0
+D3DDevice_Clear                                      = 0x116F30
+D3DDevice_CopyRects                                  = 0
+D3DDevice_CreatePixelShader                          = 0x1190F0
+D3DDevice_CreateVertexShader                         = 0x117820
+D3DDevice_DeletePixelShader                          = 0
+D3DDevice_DeleteVertexShader                         = 0
+D3DDevice_DrawIndexedVertices                        = 0x1141B0
+D3DDevice_DrawVertices                               = 0
+D3DDevice_DrawVerticesUP                             = 0x114050
+D3DDevice_EnableOverlay                              = 0
+D3DDevice_End                                        = 0x114500
+D3DDevice_EndPush                                    = 0x119930
+D3DDevice_FlushVertexCache                           = 0
+D3DDevice_GetBackBuffer2                             = 0x1184D0
+D3DDevice_GetDepthStencilSurface2                    = 0x118540
+D3DDevice_GetRasterStatus                            = 0
+D3DDevice_GetRenderTarget2                           = 0x118520
+D3DDevice_GetTile                                    = 0
+D3DDevice_GetVertexShaderFunction                    = 0
+D3DDevice_InsertFence                                = 0
+D3DDevice_IsFencePending                             = 0
+D3DDevice_LightEnable                                = 0x1188A0
+D3DDevice_LoadVertexShader                           = 0x117C60
+D3DDevice_LoadVertexShaderProgram                    = 0
+D3DDevice_MakeSpace                                  = 0x119DA0
+D3DDevice_PersistDisplay                             = 0
+D3DDevice_Release                                    = 0
+D3DDevice_Reset                                      = 0
+D3DDevice_RunPushBuffer                              = 0
+D3DDevice_SelectVertexShader                         = 0x117CC0
+D3DDevice_SetFlickerFilter                           = 0x118420
+D3DDevice_SetGammaRamp                               = 0x1181D0
+D3DDevice_SetIndices                                 = 0
+D3DDevice_SetLight                                   = 0x1186C0
+D3DDevice_SetMaterial                                = 0
+D3DDevice_SetPalette                                 = 0x118B40
+D3DDevice_SetPixelShader                             = 0x119140
+D3DDevice_SetPixelShaderConstant                     = 0x119340
+D3DDevice_SetRenderState_BackFillMode                = 0x114D10
+D3DDevice_SetRenderState_CullMode                    = 0x1149A0
+D3DDevice_SetRenderState_DoNotCullUncompressed       = 0x115CC0
+D3DDevice_SetRenderState_Dxt1NoiseEnable             = 0x114B60
+D3DDevice_SetRenderState_EdgeAntiAlias               = 0x1148D0
+D3DDevice_SetRenderState_FillMode                    = 0x114CC0
+D3DDevice_SetRenderState_FogColor                    = 0x114950
+D3DDevice_SetRenderState_FrontFace                   = 0x114A10
+D3DDevice_SetRenderState_LineWidth                   = 0x114AF0
+D3DDevice_SetRenderState_LogicOp                     = 0x114C60
+D3DDevice_SetRenderState_MultiSampleAntiAlias        = 0x115D60
+D3DDevice_SetRenderState_MultiSampleMask             = 0x115DE0
+D3DDevice_SetRenderState_MultiSampleMode             = 0x115CE0
+D3DDevice_SetRenderState_MultiSampleRenderTargetMode = 0x115D20
+D3DDevice_SetRenderState_NormalizeNormals            = 0x114A50
+D3DDevice_SetRenderState_OcclusionCullEnable         = 0x115BA0
+D3DDevice_SetRenderState_PSTextureModes              = 0x114540
+D3DDevice_SetRenderState_RopZCmpAlwaysRead           = 0x115C80
+D3DDevice_SetRenderState_RopZRead                    = 0x115CA0
+D3DDevice_SetRenderState_SampleAlpha                 = 0x115E30
+D3DDevice_SetRenderState_ShadowFunc                  = 0x114910
+D3DDevice_SetRenderState_Simple                      = 0x114570
+D3DDevice_SetRenderState_StencilCullEnable           = 0x115C10
+D3DDevice_SetRenderState_StencilEnable               = 0x115A70
+D3DDevice_SetRenderState_StencilFail                 = 0x115B00
+D3DDevice_SetRenderState_TextureFactor               = 0x114A90
+D3DDevice_SetRenderState_TwoSidedLighting            = 0x114D70
+D3DDevice_SetRenderState_VertexBlend                 = 0x114DE0
+D3DDevice_SetRenderState_YuvEnable                   = 0x115B70
+D3DDevice_SetRenderState_ZEnable                     = 0x1159E0
+D3DDevice_SetRenderStateNotInline                    = 0x1145A0
+D3DDevice_SetRenderTarget                            = 0x1181B0
+D3DDevice_SetRenderTargetFast                        = 0
+D3DDevice_SetScissors                                = 0x118CD0
+D3DDevice_SetScreenSpaceOffset                       = 0x118E70
+D3DDevice_SetShaderConstantMode                      = 0x117D40
+D3DDevice_SetSoftDisplayFilter                       = 0x118470
+D3DDevice_SetStreamSource                            = 0x117B90
+D3DDevice_SetTexture                                 = 0x118990
+D3DDevice_SetTextureStageStateNotInline              = 0x115030
+D3DDevice_SetTextureState_BorderColor                = 0x114FB0
+D3DDevice_SetTextureState_BumpEnv                    = 0x114F40
+D3DDevice_SetTextureState_ColorKeyColor              = 0x114FF0
+D3DDevice_SetTextureState_TexCoordIndex              = 0x114E30
+D3DDevice_SetTile                                    = 0
+D3DDevice_SetTransform                               = 0x118260
+D3DDevice_SetVertexShader                            = 0x117F80
+D3DDevice_SetVertexShaderConstant1                   = 0x117960
+D3DDevice_SetVertexShaderConstant1Fast               = 0
+D3DDevice_SetVertexShaderConstant4                   = 0x1179C0
+D3DDevice_SetVertexShaderConstantNotInlineFast       = 0x117A70
+D3DDevice_SetViewport                                = 0x118560
+D3DDevice_Swap                                       = 0x116D90
+D3DDevice_SwitchTexture                              = 0
+D3DResource_BlockUntilNotBusy                        = 0
+D3DResource_IsBusy                                   = 0
+Direct3D_CreateDevice                                = 0x119040
+DirectSoundCreate                                    = 0x141DB4
+DirectSoundCreateBuffer                              = 0x141DFB
+DirectSoundCreateStream                              = 0x141E52
+DirectSoundDoWork                                    = 0x14105D
+DirectSoundUseFullHRTF                               = 0
+DirectSoundUseLightHRTF                              = 0
+getsockname                                          = 0x15FB39
+getsockopt                                           = 0
+IDirectSound_CommitDeferredSettings                  = 0
+IDirectSound_CommitEffectData                        = 0
+IDirectSound_CreateSoundBuffer                       = 0x141BFA
+IDirectSound_DownloadEffectsImage                    = 0x140EDB
+IDirectSound_EnableHeadphones                        = 0
+IDirectSound_GetEffectData                           = 0
+IDirectSound_GetOutputLevels                         = 0
+IDirectSound_GetSpeakerConfig                        = 0
+IDirectSound_Release                                 = 0x1401F7
+IDirectSound_SetDistanceFactor                       = 0
+IDirectSound_SetDopplerFactor                        = 0
+IDirectSound_SetEffectData                           = 0
+IDirectSound_SetI3DL2Listener                        = 0x1418C4
+IDirectSound_SetMixBinHeadroom                       = 0
+IDirectSound_SetOrientation                          = 0
+IDirectSound_SetPosition                             = 0
+IDirectSound_SetRolloffFactor                        = 0
+IDirectSound_SetVelocity                             = 0
+IDirectSound_SynchPlayback                           = 0
+IDirectSoundBuffer_GetCurrentPosition                = 0x140FCA
+IDirectSoundBuffer_GetStatus                         = 0x140FAE
+IDirectSoundBuffer_Lock                              = 0x141006
+IDirectSoundBuffer_Pause                             = 0
+IDirectSoundBuffer_Play                              = 0x140F72
+IDirectSoundBuffer_Release                           = 0x140212
+IDirectSoundBuffer_SetAllParameters                  = 0
+IDirectSoundBuffer_SetBufferData                     = 0x1418E4
+IDirectSoundBuffer_SetCurrentPosition                = 0x140FEA
+IDirectSoundBuffer_SetEG                             = 0
+IDirectSoundBuffer_SetFilter                         = 0
+IDirectSoundBuffer_SetFormat                         = 0
+IDirectSoundBuffer_SetFrequency                      = 0x141353
+IDirectSoundBuffer_SetHeadroom                       = 0x140F1E
+IDirectSoundBuffer_SetI3DL2Source                    = 0
+IDirectSoundBuffer_SetLoopRegion                     = 0
+IDirectSoundBuffer_SetMaxDistance                    = 0
+IDirectSoundBuffer_SetMinDistance                    = 0
+IDirectSoundBuffer_SetMixBins                        = 0x140F3A
+IDirectSoundBuffer_SetMixBinVolumes                  = 0x140F56
+IDirectSoundBuffer_SetOutputBuffer                   = 0
+IDirectSoundBuffer_SetPlayRegion                     = 0
+IDirectSoundBuffer_SetPosition                       = 0
+IDirectSoundBuffer_SetRolloffCurve                   = 0
+IDirectSoundBuffer_SetVelocity                       = 0
+IDirectSoundBuffer_SetVolume                         = 0x140F02
+IDirectSoundBuffer_Stop                              = 0x140F96
+IDirectSoundBuffer_StopEx                            = 0
+IDirectSoundBuffer_Unlock                            = 0x14020D
+IDirectSoundStream_SetEG                             = 0
+ioctlsocket                                          = 0x15FA14
+listen                                               = 0
+Lock2DSurface                                        = 0x11C750
+recv                                                 = 0x160FA8
+recvfrom                                             = 0x161689
+select                                               = 0x1606EE
+send                                                 = 0x161194
+sendto                                               = 0x1616CA
+setsockopt                                           = 0x160346
+shutdown                                             = 0x15F977
+socket                                               = 0x16174E
+WSACancelOverlappedIO                                = 0x160B46
+WSAGetLastError                                      = 0x174E02
+WSAGetOverlappedResult                               = 0x160A72
+WSARecv                                              = 0x161039
+WSARecvFrom                                          = 0
+WSASend                                              = 0x161229
+WSASendTo                                            = 0x1612C4
+WSAStartup                                           = 0x161C9C
+XAudioDownloadEffectsImage                           = 0
+XInitDevices                                         = 0x187349
+XInputClose                                          = 0x187E4F
+XInputGetCapabilities                                = 0x18CB26
+XInputGetState                                       = 0x187E5B
+XInputOpen                                           = 0x187DF9
+XInputSetState                                       = 0x187EC7
+XLaunchNewImageA                                     = 0x1021D7
+XMountUtilityDrive                                   = 0x1031AD
+XNetCreateKey                                        = 0x161931
+XNetDnsLookup                                        = 0x161969
+XNetDnsRelease                                       = 0x161980
+XNetGetEthernetLinkStatus                            = 0x112F30
+XNetGetTitleXnAddr                                   = 0x16198B
+XNetInAddrToXnAddr                                   = 0x161A7F
+XNetRandom                                           = 0x161926
+XNetRegisterKey                                      = 0x16193C
+XNetStartup                                          = 0
+XNetUnregisterKey                                    = 0x161947
+XNetXnAddrToInAddr                                   = 0x161952
+XOnlineCleanup                                       = 0x17138F
+XOnlineStartup                                       = 0x1712AE
+[data]
+D3D_DeferredTextureState    = 0x122E20
+D3D_Device                  = 0x1235D0
+D3D_DirtyFlags              = 0x122E1C
+D3D_FvfShader               = 0x123498
+D3D_IndexData               = 0
+D3D_pDevice                 = 0x122E10
+D3D_RenderState             = 0x123020
+D3D_SimpleRenderStateEncode = 0x18EBA8
+D3D_Streams                 = 0x1232C0
+DSound_StreamVtable         = 0x1A368C
+DSound_StreamVtable2        = 0x1A3680
+XPP_GamepadType             = 0x186E90
+XPP_MemoryUnitType          = 0
+
+# argument locations in API order for functions a link time code generated library compiled with another
+# convention: a register (eax ebx ecx edx esi edi ebp) or "stack" for the next stack slot, which the callee pops
+[abi]
+XInputGetCapabilities = ["stack", "stack"]  # proven by hand (BOOTSTRAP section 18): the image body at
+# 0x18CB26 reads no register and exactly one stack slot - the device object its capabilities are built
+# for, stored into the object at +0x1C by the exchange helper 0x189256 - and pops 4 (ret 4). It is a
+# device-descriptor method (pointer at XPP 0x187008), so the host prototype's second argument is never
+# consumed by this image; naming the next stack slot keeps the host call's count, and the host checks
+# the handle (which the internal object never is) before it would touch that slot
+
+# WidenAspect (sections 51/55): the engine's camera setup at 0x3BD50 - the stack
+# argument at [esp+0x10] IS the aspect its projection assumes (4:3 or 16:9, proven
+# by reading the builder sub_00126771 end to end in section 55); the hook in
+# src/game/hooks.cpp replaces it with the phone's real aspect when ULTRAWIDE is
+# on, so the engine renders the wide picture itself (MKSM's approach).
+[[hook]]
+at = 0x3BD50
+call = "WidenAspect"
+
+# ExitGame (section 55): GotoXboxDashboard at 0xD5E00 is the game's own quit
+# builtin (QB builtin table at 0x1B2C98). The hook turns it into a host quit
+# (SDL_EVENT_QUIT); the original body's XLaunchNewImageA is refused by the HLE
+# and harmless. Landing pad for the main-menu Exit item (bridge stage).
+[[hook]]
+at = 0xD5E00
+call = "ExitGame"
+
+# PortBridgeRegister (section 59): the QB bridge. A prefix on the member-name
+# registrar sub_00017980 - by then sub_000DD5C0 has allocated the symbol table
+# and registered the 879 CFuncs - registers three NEW script builtins
+# (PortGetSetting / PortSetSetting / PortOpenUrl) into the symbol table with
+# host-thunk handlers (src/game/bridge.cpp, design in the lab's
+# bridge-research.md). The game's own tables and code are untouched.
+[[hook]]
+at = 0x17980
+call = "PortBridgeRegister"
+
+# MenuTouch (section 82): prefix hooks on the screen-element CFuncs keep a
+# host registry of the menu items on screen (src/game/menutouch.cpp), so a
+# tap can be hit-tested against them. Create sub_00063710, Destroy
+# sub_000642E0, SetScreenElementProps sub_00064480 - handler VAs verified
+# from the XBE's CFunc table. All three are inert unless the menu_touch
+# option is on, and phase 1 only observes: taps are logged, never fired.
+[[hook]]
+at = 0x63710
+call = "MenuTouchCreate"
+
+[[hook]]
+at = 0x642E0
+call = "MenuTouchDestroy"
+
+[[hook]]
+at = 0x64480
+call = "MenuTouchSetProps"
+
+# The binding-pass guard (section 173): a prefix hook on the pass
+# itself, checking every gated skater's component handler in the
+# pass's own moment and clearing the gate of one whose handler is
+# not a game pointer, before the release can dereference it.
+[[hook]]
+at = 0xC9B70
+call = "BindPassGuard"
+
+# ParticleTrace (section 172): prefix hooks on the particle builtins'
+# handlers (read out of the CFunc table at 0x1B2838 in the lab), so a
+# level log shows whether the fountain's spray chain is ever called.
+[[hook]]
+at = 0xD5E70
+call = "ParticleCreate"
+
+[[hook]]
+at = 0x5EFE0
+call = "ParticleLoadTex"
+
+[[hook]]
+at = 0xD60E0
+call = "ParticleDestroy"
+
+[[hook]]
+at = 0xDAA20
+call = "ParticleShouldEmit"
+
+[[hook]]
+at = 0xDAA60
+call = "ParticleOn"
+
+[[hook]]
+at = 0xDAAA0
+call = "ParticleOff"
+
+[[hook]]
+at = 0xD6150
+call = "ParticleExists"
+
+# SpawnTrace (section 181): prefix hooks on the native functions
+# that reference the skater particle script names in the XBE -
+# sub_000CA020 and sub_000A15B0 name InitSkaterParticles,
+# sub_00092860 and sub_00097750 name sparks_on. The builtin traces
+# proved the scripts' effects never happen in gameplay; these
+# sites show whether the engine ever asks for them there.
+[[hook]]
+at = 0xCA020
+call = "SpawnSiteInit"
+
+[[hook]]
+at = 0xA15B0
+call = "SpawnSiteInitB"
+
+[[hook]]
+at = 0x92860
+call = "SpawnSiteSparks"
+
+[[hook]]
+at = 0x97750
+call = "SpawnSiteSparksB"
+
+# NodeTrace (section 193): level particle-emitter nodes are never
+# created - the parse pass (sub_000D8000) only creates nodes that
+# carry CreatedAtStart, and the emitters do not. On stock hardware
+# a lazy cluster driver (sub_000DB94D, no direct callers anywhere)
+# creates them later through the same creator, sub_000D7A90. These
+# two traces show whether the creator is ever entered for them
+# and whether the driver runs at all. The creator's return address
+# names its caller: 0xD821D is the parse pass, 0xDB840 the driver.
+[[hook]]
+at = 0xD7A90
+call = "NodeCreate"
+
+[[hook]]
+at = 0xDB94D
+call = "ClusterDrive"
+
+# EmitterTrace (section 200): on beta-1.41 a London load created
+# the fountain's emitter nodes AND ran their scripts (14
+# CreateParticleSystem in the same millisecond); on beta-1.42 the
+# same load created the same nodes and ran none. The creator's
+# ParticleEmitter branch ends in the initializer sub_0007ED40,
+# which bails when the node's component lookup fails or its Name
+# member reads zero - and the cluster dispatcher's sub_000DB7D0
+# applies per-call modes (0-5) that may include or skip that
+# branch. Log both entries: the initializer's node argument, and
+# the dispatcher's arguments with its caller, so one load of each
+# kind names the differing link.
+[[hook]]
+at = 0x7ED40
+call = "EmitterInit"
+
+[[hook]]
+at = 0xDB7D0
+call = "ClusterCall"
+
+# EmitTrace (section 204): a particle system is born off
+# ([sys+0x69D] = 0 in the create core) and only scripts read
+# that byte - the fountain's emit script never polls it. The
+# emit script is spawned exactly once at creation, by the
+# fix-up sub_0005C3E0 through sub_0001C150 into sub_0001BF40,
+# onto a script host stored at [sys+0x690]; after that the
+# script scheduler alone keeps it alive. These two hooks log
+# the fix-up (system + script checksum) and the spawn, and
+# the spawn registers the host so the ScriptStep hook below
+# can report whether the instance ever executes a step.
+# Section 207: the spawn hook sits on sub_0001C150, not on
+# sub_0001BF40 - 1BF40 is the engine's general script
+# spawner (menus, goals, everything), so on beta-1.44 its
+# 32-slot registry filled with menu scripts in the first
+# seconds and the fountain's hosts were never registered.
+# 1C150 is a general helper too, but its two particle call
+# sites are exact: return 0x5C4A6 (emit fix-up) and 0x5C576
+# (update fix-up). Only those register.
+[[hook]]
+at = 0x5C3E0
+call = "EmitFixup"
+
+[[hook]]
+at = 0x1C150
+call = "EmitSpawn"
+
+# PoolTrace (section 209): beta-1.45's log proved the
+# fountain's emit scripts spawn, schedule and loop (all
+# fourteen hosts past a thousand steps) while no spray is
+# ever seen - so the break is under the script: either the
+# emit command never lands particles in the system's pool,
+# or the pool fills and the draw still shows nothing. The
+# per-system update sub_0005BC00 (system in ecx, called from
+# the update pass when [sys+0x69C] is set) reads the live
+# count at [sys+0x638] itself; this hook logs it whenever it
+# changes for a system, with the capacity at [sys+0x634],
+# the name at [sys+0x684] and the early-out flag [sys+0x688]
+# the update checks first.
+[[hook]]
+at = 0x5BC00
+call = "PoolUpdate"
+
+# ProcessTrace (section 217): the stock link freeze is the
+# engine process loop sub_000296D0 repeating its body while
+# the byte at [obj+0] stays 0 (section 213). The byte's one
+# named setter is sub_00029800, wrapped by the ResetEngine
+# CFunc (sub_000D8770) - but ResetEngine is referenced only
+# by the debug menu's scripts, so in the normal flow the
+# byte must be set another way, or the process is entered
+# with it already set. These hooks log: entries to the loop
+# whose byte is still 0 (the abnormal shape), every call
+# to the setter with its caller, and every ResetEngine.
+[[hook]]
+at = 0x296D0
+call = "ProcessRun"
+
+[[hook]]
+at = 0x29800
+call = "ProcessDone"
+
+[[hook]]
+at = 0xD8770
+call = "ResetEngineCall"
+
+# LibPush (section 218): the D3D library's internal clients
+# (the particle draw above all) build method streams in the
+# library's own pushbuffer - context at [0x122E10], write
+# pointer at [ctx], end at [ctx+4] - and commit them with
+# sub_00119930, a pointer store nothing in this HLE ever
+# read: the scratch-buffer walker sees no begins at all for
+# this title (beta-1.48's log: zero). These hooks track the
+# committed ranges and hand them to d3d::DrainPush, which
+# interprets the stream the way the GPU would have.
+[[hook]]
+at = 0x119ED0
+call = "PushAlloc"
+
+[[hook]]
+at = 0x119930
+call = "PushCommit"
+
+# PushKick (section 224): beta-1.50's log showed the commit
+# hook never fires in practice - the executing path stores
+# the pointer itself and only the kick (sub_00119940, the
+# GPU put-register write) is a real call. The drain moves
+# there: at a kick, the run from the lowest allocation
+# pointer seen since the last kick up to the device's
+# current write pointer is complete and submitted.
+[[hook]]
+at = 0x119940
+call = "PushKick"
+
+# DrawDrain (section 226): the particle draw dispatch
+# (sub_0005CF60) runs once per system per frame. Neither the
+# library's commit nor its kick is ever called by the
+# executing path (two full sessions, zero hits), so the
+# finished packets are taken where they provably exist:
+# at the next system's dispatch, and at Swap.
+[[hook]]
+at = 0x5CF60
+call = "DrawDrain"
+
+# ProcessStep (section 220): one shared witness on every
+# component sub_000296D0 calls in its body. It logs only
+# when the caller is inside that body, with the process
+# object's completion byte as seen at entry - the first
+# component whose entry sees the byte set names the
+# previous one as the setter; in the frozen flow every
+# entry sees it clear, forever. beta-1.49's freeze log
+# proved the setter is not sub_00029800 and not
+# ResetEngine (neither fired all session), while the
+# watchdog chain put the stall inside this body's script
+# pass (296D0 -> 153FD -> 150D0 -> 1C7D0).
+[[hook]]
+at = 0xFAC00
+call = "ProcessStep"
+
+[[hook]]
+at = 0x56780
+call = "ProcessStep"
+
+[[hook]]
+at = 0x153F0
+call = "ProcessStep"
+
+[[hook]]
+at = 0xB8840
+call = "ProcessStep"
+
+[[hook]]
+at = 0x567A0
+call = "ProcessStep"
+
+[[hook]]
+at = 0xC8C90
+call = "ProcessStep"
+
+[[hook]]
+at = 0x56790
+call = "ProcessStep"
+
+[[hook]]
+at = 0xF6710
+call = "ProcessStep"
+
+# SpinTrace (section 199): the stock System Link freeze is the
+# script engine spinning - the watchdog's stack sample showed the
+# guest thread inside the bytecode stepper (sub_0001B370, one
+# instruction per call, the script object in ecx, its bytecode
+# pointer at [obj+0xC]) with every wait witness silent. A script
+# that yields or ends leaves the runner quickly; one that loops
+# without a wait never does. This hook counts consecutive steps
+# on one script object and, at doubling thresholds, logs the
+# object, its bytecode pointer and the bytes there - enough to
+# name the exact script and loop in the level data.
+[[hook]]
+at = 0x1B370
+call = "ScriptStep"
+
+# ArgWalkGuard (sections 246/248/249): the link-menu
+# freeze. The argument walker sub_00018FB0 finds the end of
+# a call's argument list by skipping one value at a time
+# through sub_000184B0, the single-value skipper. The
+# skipper's dispatch covers tokens 0x03..0x38 through a
+# byte table at 0x18974 and a jump table at 0x18934; a
+# token outside that range, or one whose entry lands on
+# the 0x1892A exit, comes back with the position unchanged
+# and every caller loop presents the same token forever.
+# The first guard sat on sub_0001A970's entry (a token
+# reached mid-walk is never seen there) and the second
+# covered only the resolved-call tokens 0x43/0x44, which
+# beta-1.61's freeze never presented. The guard now reads
+# the skipper's own tables and steps over any token that
+# would come back unchanged - 5 bytes for a resolved call,
+# 1 byte otherwise - so the walk always makes progress.
+[[hook]]
+at = 0x184B0
+call = "ArgWalkGuard"
+
+# ListInsertGuard (sections 337/340): the script engine's
+# list splice sub_00028F40 is where two beta sessions died
+# (1.109 and 1.112, the same fault address both times): the
+# splice writes through the list's own tail field, and the
+# tail held a value that is not a pointer at all
+# (0x90909094 - a value field read as an address). The
+# guard checks the node argument and the list head against
+# the guest's real address ranges, and a poisoned tail is
+# zeroed so the body skips its tail write and just installs
+# the node. The register argument is a stored value (often
+# a name checksum), never a pointer, and is never touched.
+# The first firings log the values and the return address.
+[[hook]]
+at = 0x28F40
+call = "ListInsertGuard"
+
+# TextInput (section 247): the game's on-screen keyboard
+# (scripts\keyboard.qb) calls StartKeyboardHandler when it
+# opens and StopKeyboardHandler when it closes, once each.
+# The hooks keep a host flag so the SDL layer can show the
+# phone keyboard while the screen is up and feed it what the
+# player types; the pump itself rides the D3D swap, next to
+# the menu-touch frame calls.
+[[hook]]
+at = 0xDAC90
+call = "KbOpen"
+
+[[hook]]
+at = 0xDACC0
+call = "KbClose"
+
+# EffectTrace (section 172): prefix hooks on the fog and screen-blur
+# builtins' handlers (same CFunc table), so a session log shows
+# whether the game ever asks for fog or blur, and with what values.
+[[hook]]
+at = 0xD8420
+call = "FogEnableHook"
+
+[[hook]]
+at = 0xD8430
+call = "FogDisableHook"
+
+[[hook]]
+at = 0xD8440
+call = "FogDistanceHook"
+
+[[hook]]
+at = 0xD8480
+call = "FogColorHook"
+
+[[hook]]
+at = 0x569F0
+call = "ScreenBlurHook"

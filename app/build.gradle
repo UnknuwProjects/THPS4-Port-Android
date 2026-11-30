@@ -30,6 +30,17 @@ android {
         // -PversionCode=<n> -PversionName=<name>: a release build sets them from its tag
         versionCode project.hasProperty("versionCode") ? project.versionCode.toInteger() : 1
         versionName project.hasProperty("versionName") ? project.versionName : "1.0"
+        manifestPlaceholders = [appLabel: "@string/app_name"]
+        // -PportVariantB: a second, side-by-side install for one-phone
+        // online tests (Connor's ask, 2026-11-27). Its own package and
+        // label, its own log file (the native side reads the define);
+        // the shared game folder, saves and server identity stay as
+        // they are, and the link client id is per-process random, so
+        // the two installs meet as two distinct players.
+        if (project.hasProperty("portVariantB")) {
+            applicationIdSuffix ".b"
+            manifestPlaceholders = [appLabel: "THPS4 B"]
+        }
         ndk {
             abiFilters "arm64-v8a"
         }
@@ -40,6 +51,7 @@ android {
                 if (project.hasProperty("xbeGenerated")) arguments "-DXBE_GENERATED=${project.xbeGenerated}"
                 if (project.hasProperty("xbeImage")) arguments "-DXBE_IMAGE=${project.xbeImage}"
                 if (project.hasProperty("verboseLog")) arguments "-DXBE_VERBOSE_LOG=ON"
+                if (project.hasProperty("portVariantB")) arguments "-DPORT_VARIANT_B=ON"
             }
         }
     }

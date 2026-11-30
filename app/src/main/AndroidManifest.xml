@@ -21,7 +21,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
 
     <application
-        android:label="@string/app_name"
+        android:label="${appLabel}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false"
@@ -37,7 +37,7 @@
              it starts MainActivity when the player launches -->
         <activity
             android:name=".LauncherActivity"
-            android:label="@string/app_name"
+            android:label="${appLabel}"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@android:style/Theme.Material.NoActionBar"
@@ -52,13 +52,13 @@
              launcher itself installs nothing and needs no install permission -->
         <provider
             android:name=".UpdateFileProvider"
-            android:authorities="com.unknuw.thps4.unofficial.updates"
+            android:authorities="${applicationId}.updates"
             android:exported="false"
             android:grantUriPermissions="true" />
 
         <activity
             android:name=".MainActivity"
-            android:label="@string/app_name"
+            android:label="${appLabel}"
             android:exported="true"
             android:screenOrientation="sensorLandscape"
             android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"

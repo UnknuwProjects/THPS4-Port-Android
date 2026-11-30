@@ -17,9 +17,11 @@ di HP.
 
 Masih dikembangkan secara aktif. Game sudah bisa dimainkan dari awal sampai
 akhir di perangkat sungguhan, dan build publik tersedia di
-[repo rilis](https://github.com/UnknuwProjects/THPS4-Android-Releases).
-Aplikasi Android dan tools proyek sudah ada di sini; kode native — game hasil
-rekompilasi dan penghubungnya — menyusul bersama rilis **1.0.4**.
+[halaman rilis](https://github.com/UnknuwProjects/THPS4-Port-Android/releases)
+repo ini. Kode sumber lengkapnya ada di sini sejak **1.1.0**: aplikasi
+Android, tools proyek, host native, dan penghubung game. Kode game hasil
+rekompilasi sendiri dibuat saat build dari salinan game milikmu, jadi tidak
+termasuk dalam repo ini.
 
 ## Cara kerja
 
