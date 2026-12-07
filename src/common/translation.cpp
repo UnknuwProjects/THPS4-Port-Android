@@ -121885,6 +121885,7 @@ struct CloneEdit {
     std::string field;
     bool is_name = true;
     std::string value;
+    bool optional = false;  // skip quietly when the donor lacks the field
 };
 
 // token range [open, close] of the struct that `key` names at or after token
@@ -121945,6 +121946,7 @@ bool ApplyCloneEdits(std::vector<uint8_t>& span, const std::vector<CloneEdit>& e
     };
     std::vector<Edit> ev;
     for (const CloneEdit& ce : edits) {
+        if (ce.optional && ce.value.empty()) continue;
         size_t lo = 0, hi = send;
         if (!ce.scope.empty()) {
             size_t o, c;
@@ -121953,7 +121955,10 @@ bool ApplyCloneEdits(std::vector<uint8_t>& span, const std::vector<CloneEdit>& e
             hi = c;
         }
         int vi = QField(st, lo, hi, QbKey(ce.field));
-        if (vi < 0) return false;
+        if (vi < 0) {
+            if (ce.optional) continue;
+            return false;
+        }
         Edit e;
         if (ce.is_name) {
             if (st[vi].type != 0x16) return false;
@@ -122114,6 +122119,7 @@ bool CloneAppearance(std::vector<uint8_t>& plain, const std::string& src_name,
     if (!StructRange(toks, name_i, QbKey(src_name), open, close)) return false;
     if (out_descs) {
         static const char* kParts[] = {"skater_m_head", "skater_m_torso", "skater_m_legs",
+                                       "body", "shoes", "chest_tattoo", "board",
                                        "deck_graphic", "griptape"};
         for (const char* part : kParts) {
             size_t o, c;
@@ -122151,8 +122157,9 @@ int g_iso_stage = 0;
 
 // the whole isolation edit for one pack, over working copies of the two
 // members; both stay untouched unless every requested piece succeeds
-bool AddIsolation(std::vector<uint8_t>& cas, std::vector<uint8_t>& decks, const CustomSkater& spec) {
-    std::vector<uint8_t> cas_work = cas, decks_work = decks;
+bool AddIsolation(std::vector<uint8_t>& cas, std::vector<uint8_t>& decks,
+                  std::vector<uint8_t>& shared, const CustomSkater& spec) {
+    std::vector<uint8_t> cas_work = cas, decks_work = decks, shared_work = shared;
     // first pass: clone the appearance with NO swaps, only to learn the
     // source's part checksums from its own appearance struct
     std::vector<std::pair<std::string, uint32_t>> descs;
@@ -122169,14 +122176,16 @@ bool AddIsolation(std::vector<uint8_t>& cas, std::vector<uint8_t>& decks, const 
         return 0;
     };
     std::vector<CloneEdit> swaps;
-    std::vector<std::string> cas_names, decks_names;
+    std::vector<std::string> cas_names, decks_names, shared_names;
     if (!spec.head_mesh.empty()) {
         uint32_t donor = desc_of("skater_m_head");
         if (!donor) { g_iso_stage = 2; return false; }
         if (!CloneArrayStruct(cas_work, "skater_m_head", donor, QbKey(spec.id),
                               {{"", "desc_id", true, spec.id},
                                {"", "frontend_desc", false, spec.first_name},
-                               {"", "mesh", false, spec.head_mesh}},
+                               {"", "mesh", false, spec.head_mesh},
+                               {"", "with", false, spec.head_texture,
+                                spec.head_texture.empty()}},
                               {}))
             { g_iso_stage = 3; return false; }
         swaps.push_back({"skater_m_head", "desc_id", true, spec.id});
@@ -122188,7 +122197,9 @@ bool AddIsolation(std::vector<uint8_t>& cas, std::vector<uint8_t>& decks, const 
         if (!CloneArrayStruct(cas_work, "skater_m_torso", donor, QbKey(spec.shirt_name),
                               {{"", "desc_id", true, spec.shirt_name},
                                {"", "frontend_desc", false, spec.shirt_name},
-                               {"", "mesh", false, spec.shirt_mesh}},
+                               {"", "mesh", false, spec.shirt_mesh},
+                               {"", "with", false, spec.shirt_texture,
+                                spec.shirt_texture.empty()}},
                               {}))
             { g_iso_stage = 5; return false; }
         swaps.push_back({"skater_m_torso", "desc_id", true, spec.shirt_name});
@@ -122200,11 +122211,55 @@ bool AddIsolation(std::vector<uint8_t>& cas, std::vector<uint8_t>& decks, const 
         if (!CloneArrayStruct(cas_work, "skater_m_legs", donor, QbKey(spec.pants_name),
                               {{"", "desc_id", true, spec.pants_name},
                                {"", "frontend_desc", false, spec.pants_name},
-                               {"", "mesh", false, spec.pants_mesh}},
+                               {"", "mesh", false, spec.pants_mesh},
+                               {"", "with", false, spec.pants_texture,
+                                spec.pants_texture.empty()}},
                               {}))
             { g_iso_stage = 7; return false; }
         swaps.push_back({"skater_m_legs", "desc_id", true, spec.pants_name});
         cas_names.push_back(spec.pants_name);
+    }
+    if (!spec.body_mesh.empty() && !spec.body_name.empty()) {
+        uint32_t donor = desc_of("body");
+        if (!donor) { g_iso_stage = 13; return false; }
+        if (!CloneArrayStruct(cas_work, "body", donor, QbKey(spec.body_name),
+                              {{"", "desc_id", true, spec.body_name},
+                               {"", "frontend_desc", false, spec.body_name},
+                               {"", "mesh", false, spec.body_mesh}},
+                              {}))
+            { g_iso_stage = 14; return false; }
+        swaps.push_back({"body", "desc_id", true, spec.body_name});
+        cas_names.push_back(spec.body_name);
+        // the donor's chest tattoo is an overlay on the stock body texture;
+        // a pack with its own body mesh does not carry it over
+        if (desc_of("chest_tattoo"))
+            swaps.push_back({"chest_tattoo", "desc_id", true, "None"});
+    }
+    if (!spec.shoes_mesh.empty() && !spec.shoes_name.empty()) {
+        uint32_t donor = desc_of("shoes");
+        if (!donor) { g_iso_stage = 15; return false; }
+        if (!CloneArrayStruct(shared_work, "shoes", donor, QbKey(spec.shoes_name),
+                              {{"", "desc_id", true, spec.shoes_name},
+                               {"", "frontend_desc", false, spec.shoes_name},
+                               {"", "mesh", false, spec.shoes_mesh},
+                               {"", "with", false, spec.shoes_texture,
+                                spec.shoes_texture.empty()}},
+                              {}))
+            { g_iso_stage = 16; return false; }
+        swaps.push_back({"shoes", "desc_id", true, spec.shoes_name});
+        shared_names.push_back(spec.shoes_name);
+    }
+    if (!spec.board_mesh.empty() && !spec.board_name.empty()) {
+        uint32_t donor = desc_of("board");
+        if (!donor) { g_iso_stage = 18; return false; }
+        if (!CloneArrayStruct(cas_work, "board", donor, QbKey(spec.board_name),
+                              {{"", "desc_id", true, spec.board_name},
+                               {"", "frontend_desc", false, spec.board_name},
+                               {"", "mesh", false, spec.board_mesh}},
+                              {}))
+            { g_iso_stage = 19; return false; }
+        swaps.push_back({"board", "desc_id", true, spec.board_name});
+        cas_names.push_back(spec.board_name);
     }
     if (!spec.deck_name.empty()) {
         uint32_t donor = desc_of("deck_graphic");
@@ -122240,8 +122295,12 @@ bool AddIsolation(std::vector<uint8_t>& cas, std::vector<uint8_t>& decks, const 
     if (!decks_names.empty() && !RegisterNames(decks_work, decks_names)) {
         { g_iso_stage = 12; return false; }
     }
+    if (!shared_names.empty() && !RegisterNames(shared_work, shared_names)) {
+        { g_iso_stage = 17; return false; }
+    }
     cas = std::move(cas_work);
     decks = std::move(decks_work);
+    shared = std::move(shared_work);
     return true;
 }
 
@@ -123450,30 +123509,34 @@ int BuildPatchedPrx(std::vector<uint8_t>& prx, int language,
     // source appearance under its own appearance_<id> in the pre-pass below,
     // so both the roster entry and the appearance resolve to stock content.
     std::vector<CustomSkater> rescue_specs = rescue;
-    std::vector<uint8_t> cas_plain, decks_plain;
-    bool cas_ready = false, decks_ready = false;
+    std::vector<uint8_t> cas_plain, decks_plain, shared_plain;
+    bool cas_ready = false, decks_ready = false, shared_ready = false;
     {
         bool any_iso = false;
         for (const CustomSkater& s : specs) any_iso = any_iso || s.HasIsolation();
         if (any_iso || !rescue_specs.empty()) {
-            const Member *cas_mb = nullptr, *decks_mb = nullptr;
+            const Member *cas_mb = nullptr, *decks_mb = nullptr, *shared_mb = nullptr;
             for (const Member& mb : members) {
                 if (mb.name == "scripts\\cas_skater_m.qb") cas_mb = &mb;
                 if (mb.name == "scripts\\decks.qb") decks_mb = &mb;
+                if (mb.name == "scripts\\cas_skater_shared.qb") shared_mb = &mb;
             }
-            if (cas_mb && decks_mb && !cas_mb->raw && !decks_mb->raw) {
-                std::vector<uint8_t> cas_work = cas_mb->plain, decks_work = decks_mb->plain;
+            if (cas_mb && decks_mb && shared_mb && !cas_mb->raw && !decks_mb->raw &&
+                !shared_mb->raw) {
+                std::vector<uint8_t> cas_work = cas_mb->plain, decks_work = decks_mb->plain,
+                                     shared_work = shared_mb->plain;
                 bool any_ok = false;
                 for (CustomSkater& s : specs) {
                     if (!s.HasIsolation()) continue;
-                    std::vector<uint8_t> c = cas_work, d = decks_work;
+                    std::vector<uint8_t> c = cas_work, d = decks_work, sh = shared_work;
                     g_iso_stage = 0;
-                    if (!AddIsolation(c, d, s)) {
+                    if (!AddIsolation(c, d, sh, s)) {
                         if (iso_stage) *iso_stage = g_iso_stage;
                         continue;
                     }
                     cas_work = std::move(c);
                     decks_work = std::move(d);
+                    shared_work = std::move(sh);
                     any_ok = true;
                     const std::string app = "appearance_" + s.id;
                     bool has = false;
@@ -123499,7 +123562,8 @@ int BuildPatchedPrx(std::vector<uint8_t>& prx, int language,
                 if (any_ok) {
                     cas_plain = std::move(cas_work);
                     decks_plain = std::move(decks_work);
-                    cas_ready = decks_ready = true;
+                    shared_plain = std::move(shared_work);
+                    cas_ready = decks_ready = shared_ready = true;
                     if (iso_applied) *iso_applied = true;
                 }
             }
@@ -123524,6 +123588,10 @@ int BuildPatchedPrx(std::vector<uint8_t>& prx, int language,
         }
         if (mb.name == "scripts\\decks.qb" && decks_ready) {
             plain = decks_plain;
+            changed = true;
+        }
+        if (mb.name == "scripts\\cas_skater_shared.qb" && shared_ready) {
+            plain = shared_plain;
             changed = true;
         }
         if (mb.name == "scripts\\skateshop.qb") {

@@ -31,9 +31,18 @@ struct CustomSkater {
     std::string head_mesh;
     std::string shirt_name, shirt_mesh;
     std::string pants_name, pants_mesh;
+    std::string body_name, body_mesh;
+    std::string shoes_name, shoes_mesh;
+    // texture overrides for the donor part's replace/with pair: most
+    // donors carry one (Hawk's pants override the baked jeans texture),
+    // so a pack naming its own texture here keeps its look on any donor
+    std::string head_texture, shirt_texture, pants_texture, shoes_texture;
+    std::string board_name, board_mesh;
     std::string deck_name, deck_frontend, grip_texture, deck_texture;
     bool HasIsolation() const {
-        return !head_mesh.empty() || !shirt_mesh.empty() || !pants_mesh.empty() || !deck_name.empty();
+        return !head_mesh.empty() || !shirt_mesh.empty() || !pants_mesh.empty() ||
+               !body_mesh.empty() || !shoes_mesh.empty() || !board_mesh.empty() ||
+               !deck_name.empty();
     }
 };
 

@@ -1,5 +1,6 @@
 // The game on Android: its files or a disc image (.iso) in the THPS4 folder on the phone's storage
-// or on an SD card (all files access granted), or in the app's own assets folder. The xbe must be the one this build was
+// or on an SD card (all files access granted), or in the app's own assets folder. Modelled on the
+// sister ports' game_files.cpp (MostWanted-Android). The xbe must be the one this build was
 // recompiled from; its sha1 is checked before anything boots.
 #include <SDL3/SDL.h>
 
@@ -666,6 +667,16 @@ bool ParseSkaterIni(const fs::path& file, const std::string& folder_name,
         else if (key == "shirt_mesh") spec.shirt_mesh = CleanPath(val);
         else if (key == "pants_name") spec.pants_name = CleanText(val);
         else if (key == "pants_mesh") spec.pants_mesh = CleanPath(val);
+        else if (key == "body_name") spec.body_name = CleanText(val);
+        else if (key == "body_mesh") spec.body_mesh = CleanPath(val);
+        else if (key == "shoes_name") spec.shoes_name = CleanText(val);
+        else if (key == "shoes_mesh") spec.shoes_mesh = CleanPath(val);
+        else if (key == "head_texture") spec.head_texture = CleanPath(val);
+        else if (key == "shirt_texture") spec.shirt_texture = CleanPath(val);
+        else if (key == "pants_texture") spec.pants_texture = CleanPath(val);
+        else if (key == "shoes_texture") spec.shoes_texture = CleanPath(val);
+        else if (key == "board_name") spec.board_name = CleanText(val);
+        else if (key == "board_mesh") spec.board_mesh = CleanPath(val);
         else if (key == "deck_name") spec.deck_name = CleanText(val);
         else if (key == "deck_frontend") spec.deck_frontend = CleanText(val);
         else if (key == "grip_texture") spec.grip_texture = CleanPath(val);
