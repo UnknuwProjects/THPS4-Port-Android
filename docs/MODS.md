@@ -173,9 +173,8 @@ hometown = Jakarta, ID
 Everything but the name is optional. Up to 8 packs. The skater is
 unlocked from the start. A pack can also ship `data/` files like any
 other mod - a retextured appearance for the clone, say - and the two
-halves combine. Custom *models* are not possible this way: the clone
-always wears an existing skater's body, because new model files in
-the game's format cannot be authored with common tools.
+halves combine. The clone can also wear a fully custom model, down
+to a body that is not human at all; see the next two sections.
 
 ### Giving the clone its own look (isolation)
 
@@ -191,6 +190,12 @@ shirt_name = Raka Shirt
 shirt_mesh = models/skater_m/shirt_raka.skin
 pants_name = Raka Pants
 pants_mesh = models/skater_m/pant_raka.skin
+body_name = Raka Body
+body_mesh = models/skater_m/body_raka.skin
+shoes_name = Raka Shoes
+shoes_mesh = models/skater_m/shoes_raka.skin
+board_name = Raka Board
+board_mesh = models/skater_m/board_raka.skin
 deck_name = Raka 1
 deck_frontend = My Deck
 grip_texture = textures/boards/RakaG01
@@ -206,6 +211,59 @@ for the clone at boot; the original skater is never referenced by
 the clone and stays untouched. Each part is optional - name only
 the ones the pack replaces. If the definitions cannot be added, the
 clone falls back to the source's shared appearance.
+
+`body` is the skin underneath everything (face, hands, legs), so a
+pack that replaces the head, shirt and pants but not the body still
+shows the donor's skin where the new parts do not cover. Naming a
+`body_mesh` also drops the donor's chest tattoo. `board` is the
+board's shape itself, separate from the deck graphic.
+
+Most donor parts also carry a texture override: the part definition
+names a stock texture that replaces one baked into the model file
+(Hawk's pants do this). If your pack's look depends on its own
+texture there, name it and the port points the override at yours:
+
+```ini
+head_texture = textures/skater_m/raka_head
+shirt_texture = textures/skater_m/raka_shirt
+pants_texture = textures/skater_m/raka_pants
+shoes_texture = textures/skater_m/raka_shoes
+```
+
+The matching `data/textures/skater_m/raka_pants.img.xbx` (and so on)
+ships in the pack like any other mod file. Donors without an
+override simply ignore the line.
+
+### Custom models (new geometry, not just new textures)
+
+The model files above do not have to be copies of the donor's. A
+pack can ship brand-new geometry in the game's `.skin.xbx` format -
+a different body, arms and legs of your own, or no human body at
+all. `tools/model_converter.py` in this repo converts a Wavefront
+OBJ (Blender exports it) into a part file, using a donor part from
+your own game files as the template for its materials:
+
+```
+python3 tools/model_converter.py crown.obj \
+    --template head_hawk.skin.xbx --out head_raka.skin.xbx --bone 5 \
+    --template-tex head_hawk.tex.xbx --texture crown.png \
+    --out-tex head_raka.tex.xbx
+```
+
+Faces ride the donor's skeleton through OBJ group names: `bone_5`
+weights a group rigidly to bone 5, `bone_2_3_50` blends two bones
+50/50 for joints that should bend smoothly. Useful bones: 1 pelvis,
+2 spine, 3 chest, 5 head, 10-13 and 22-25 the arms, 34-46 the
+legs, 47-49 the board. Model units are the game's - a skater stands
+about 74 units tall with feet at y=0 - and `--scale`/`--offset`
+adjust an export that lands elsewhere. Ship the converted file with
+its `.tex.xbx`, an empty `.cas.xbx` (the donor's removes polygons
+by the donor's vertex numbers, which mean nothing on new geometry)
+and the donor's `.col.xbx`, then name it in `skater.ini` as above.
+
+What this does not change: the animation, tricks and skeleton stay
+the donor's, and so does the collision shape. A three-metre tree
+still collides like the skater it cloned.
 
 ## Custom music (the Music folder)
 
