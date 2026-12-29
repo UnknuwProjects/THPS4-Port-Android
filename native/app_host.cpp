@@ -160,6 +160,10 @@ Mode Output() {
 }
 
 bool Widescreen() {
+    // A fixed 4:3 frame means a 4:3 TV: reporting widescreen there makes the game
+    // render an anamorphic 16:9 picture that the 4:3 letterbox then squeezes thin.
+    if (game::Opt().aspect_ratio == 133) return false;
+    if (game::Opt().aspect_ratio == 177 || game::Opt().aspect_ratio == 178) return true;
     // 3:2 or wider and the console reports a widescreen TV (app.h); the host runs landscape, so
     // the long edge is the width. Without a display answer yet, a phone in landscape is wide.
     Mode o = Output();

@@ -4,6 +4,10 @@
 
 Qué cambió en cada lanzamiento público de THPS4 Android, el más reciente primero.
 
+## 1.2.1 - 29 de diciembre de 2026
+
+- **Relación de aspecto 4:3 corregida.** Elegir 4:3 ahora da una imagen 4:3 real en lugar de una imagen panorámica aplastada. Reinicia el juego una vez después de cambiar la relación de aspecto.
+
 ## 1.2.0 - 7 de diciembre de 2026
 
 - **Modelos 3D personalizados para los packs de personajes.** Un pack puede traer su propio modelo para cada parte del skater: cabeza, torso, piernas, cuerpo, zapatos y la forma de la tabla. El skater original nunca se toca.

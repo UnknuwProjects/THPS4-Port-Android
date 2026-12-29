@@ -38,6 +38,7 @@ inline float ScreenAspect() {
 // the output's shape: the frame is shown that wide, letterboxed on the screen when it is not the screen's
 inline float Aspect() {
     uint32_t code = Opt().aspect_ratio;
+    if (code == 177) code = 178;  // older builds saved 16:9 as 177
     for (const AspectChoice& a : kAspects)
         if (a.code == code && a.ratio > 0) return a.ratio;
     return ScreenAspect();

@@ -4,6 +4,10 @@
 
 Apa yang berubah di tiap rilis publik THPS4 Android, yang terbaru di atas.
 
+## 1.2.1 - 29 Desember 2026
+
+- **Rasio aspek 4:3 diperbaiki.** Memilih 4:3 sekarang memberi gambar 4:3 yang benar, bukan gambar widescreen yang diperas. Mulai ulang game sekali sesudah mengganti rasio aspek.
+
 ## 1.2.0 - 7 Desember 2026
 
 - **Model 3D kustom untuk character pack.** Satu pack bisa membawa modelnya sendiri untuk semua bagian skater: kepala, badan atas, kaki, body, sepatu, dan bentuk papan. Skater aslinya tidak pernah disentuh.
